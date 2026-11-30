@@ -1,7 +1,7 @@
 pipeline {
     agent any
     environment {
-          IMAGE_NAME = "bankappci"
+          IMAGE_NAME = "webapp"
           //RELEASE = "1.0.0"
           TAG = "${env.BUILD_NUMBER}"
           KUBE_NAMESPACE = "webapps"
@@ -26,12 +26,12 @@ pipeline {
          }
          stage("Update the Deployment Tags") {
             steps {
-                dir('Manifests'){
+                dir('manifests'){
                     sh """
-                    cat bankapp.yaml
-                    sed -i "s|image: chiragks1/bankappci:.*|image: chiragks1/bankappci:${TAG}|g" bankapp.yaml
+                    cat deployment.yml
+                    sed -i "s|image: chiragks1/${IMAGE_NAME}:.*|image: chiragks1/${IMAGE_NAME}:${TAG}|g" deployment.yml
 
-                    cat bankapp.yaml
+                    cat deployment.yml
                 """
                 }     
             }
