@@ -47,3 +47,7 @@ pipeline {
                     git push https://github.com/Chirag21-dev/Java-cicd-gitops.git 
                 """
 }
+            }
+         }
+    }
+}
