@@ -52,6 +52,11 @@ pipeline {
 
         stage('Deploy to Kind') {
         steps {
+             withKubeConfig([
+                    credentialsId: 'kind-cluster-token',
+                    serverUrl: 'https://<KIND_EC2_PRIVATE_IP>:6443',
+                    caCertificate: '<DECODED_CA_CERT_OR_SKIP_TLS>'
+                ]) {
           sh '''
             kubectl config use-context kind-kind
 
@@ -64,4 +69,5 @@ pipeline {
     }
 }
     }
+}
 }
