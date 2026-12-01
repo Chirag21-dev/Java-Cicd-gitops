@@ -42,8 +42,8 @@ pipeline {
                sh """
                     git config --global user.name "chirag21-dev"
                     git config --global user.email "chiragks@gmail.com"
-                    git add Manifests/bankapp.yaml
+                    git add manifests/bankapp.yaml
                     git commit -m "Updated Deployment Manifest"
-                    git push https://github.com/Chirag21-dev/bankapp-cd-pipeline.git 
+                    git push https://github.com/Chirag21-dev/Java-cicd-gitops.git 
                 """
 }
