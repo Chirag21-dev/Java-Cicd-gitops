@@ -49,5 +49,19 @@ pipeline {
 }
             }
          }
+
+        stage('Deploy to Kind') {
+        steps {
+          sh '''
+            kubectl config use-context kind-kind
+
+            kubectl apply -f manifests/deployment.yml
+            kubectl apply -f manifests/service.yml
+
+            kubectl rollout restart deployment/webapp
+            kubectl rollout status deployment/webapp
+         '''
+    }
+}
     }
 }
